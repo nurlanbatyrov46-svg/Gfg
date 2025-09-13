@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nurlan Design Project | Профессиональные чертежи</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@400;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #e74c3c;
+            --accent: #3498db;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: #f9f9f9;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+        
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+        
+        .menu-btn {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--primary);
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(44, 62, 80, 0.9) 0%, rgba(52, 73, 94, 0.8) 100%), url('https://images.unsplash.com/photo-1542744095-fcf48d80b0fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80') no-repeat center center/cover;
+            color: white;
+            padding-top: 80px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            text-align: center;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 14px;
+            margin: 10px;
+        }
+        
+        .btn-primary {
+            background: var(--secondary);
+            color: white;
+            box-shadow: 0 10px 20px rgba(231, 76, 60, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(231, 76, 60, 0.4);
+        }
+        
+        .btn-outline {
+            border: 2px solid white;
+            color: white;
+        }
+        
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+        }
+        
+        /* Services Section */
+        .services {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+        
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--secondary);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .service-img {
+            height: 200px;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 50px;
+        }
+        
+        .service-content {
+            padding: 25px;
+        }
+        
+        .service-content h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+        
+        .service-content p {
+            margin-bottom: 15px;
+            color: #666;
+        }
+        
+        .service-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .service-link i {
+            margin-left: 5px;
+            transition: var(--transition);
+        }
+        
+        .service-link:hover i {
+            transform: translateX(5px);
+        }
+        
+        /* Portfolio Section */
+        .portfolio {
+            padding: 100px 0;
+            background: var(--light);
+        }
+        
+        .portfolio-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+        
+        .filter-btn {
+            padding: 8px 20px;
+            margin: 5px;
+            background: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .portfolio-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 250px;
+            box-shadow: var(--shadow);
+        }
+        
+        .portfolio-img {
+            width: 100%;
+            height: 100%;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+        }
+        
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(44, 62, 80, 0.9);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: var(--transition);
+            padding: 20px;
+            text-align: center;
+            color: white;
+        }
+        
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+        
+        .portfolio-overlay h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .portfolio-overlay p {
+            margin-bottom: 15px;
+        }
+        
+        /* Process Section */
+        .process {
+            padding: 100px 0;
+            background: white;
+        }
+        
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-top: 50px;
+        }
+        
+        .step {
+            flex: 0 0 calc(25% - 30px);
+            text-align: center;
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        .step:not(:last-child):after {
+            content: '';
+            position: absolute;
+            top: 40px;
+            right: -15%;
+            width: 30%;
+            height: 2px;
+            background: var(--accent);
+        }
+        
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 30px;
+            color: var(--secondary);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .step h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        /* CTA Section */
+        .cta {
+            padding: 100px 0;
+            background: linear-gradient(135deg, rgba(44, 62, 80, 0.9) 0%, rgba(52, 73, 94, 0.9) 100%), url('https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80') no-repeat center center/cover;
+            color: white;
+            text-align: center;
+        }
+        
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .cta p {
+            max-width: 700px;
+            margin: 0 auto 40px;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 70px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--secondary);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+        
+        .footer-social {
+            display: flex;
+            margin-top: 20px;
+        }
+        
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            color: white;
+            transition: var(--transition);
+        }
+        
+        .footer-social a:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+            color: #ccc;
+        }
+        
+        /* Examples Page */
+        .examples-page {
+            display: none;
+            padding: 120px 0 60px;
+            min-height: 100vh;
+        }
+        
+        .examples-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+        
+        .back-btn i {
+            margin-right: 8px;
+            transition: var(--transition);
+        }
+        
+        .back-btn:hover i {
+            transform: translateX(-5px);
+        }
+        
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .example-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .example-img {
+            height: 250px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+        
+        .example-content {
+            padding: 25px;
+        }
+        
+        .example-content h3 {
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .example-content p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .step {
+                flex: 0 0 calc(50% - 30px);
+            }
+            
+            .step:not(:last-child):after {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .menu-btn {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: var(--primary);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                transition: var(--transition);
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .nav-links a {
+                color: white;
+                font-size: 1.2rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .btn {
+                display: block;
+                margin: 10px auto;
+                text-align: center;
+                width: 80%;
+            }
+            
+            .btn-outline {
+                margin-left: 0;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .step {
+                flex: 0 0 100%;
+            }
+            
+            .examples-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-inner">
+                <a href="#" class="logo">
+                    <i class="fas fa-drafting-compass"></i>
+                    Nurlan Design Project
+                </a>
+                
+                <div class="menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+                
+                <ul class="nav-links">
+                    <li><a href="#" class="nav-main">Главная</a></li>
+                    <li><a href="#services">Услуги</a></li>
+                    <li><a href="#portfolio">Портфолио</a></li>
+                    <li><a href="#process">Процесс</a></li>
+                    <li><a href="#contact">Контакты</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Page -->
+    <div class="main-page">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Профессиональные чертежи любой сложности</h1>
+                    <p>Превращаем ваши идеи в точные и детализированные чертежи. Архитектурные планы, технические схемы, 3D-модели и многое другое.</p>
+                    <div>
+                        <a href="#contact" class="btn btn-primary">Заказать чертеж</a>
+                        <a href="#" class="btn btn-outline see-works-btn">Посмотреть работы</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="services" id="services">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Наши услуги</h2>
+                </div>
+                
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-img">
+                            <i class="fas fa-drafting-compass"></i>
+                        </div>
+                        <div class="service-content">
+                            <h3>Архитектурные чертежи</h3>
+                            <p>Разработка планов зданий, фасадов, разрезов с соблюдением всех нормативов и требований.</p>
+                            <a href="#" class="service-link see-examples-btn" data-category="Архитектурные чертежи">Подробнее <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-img">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <div class="service-content">
+                            <h3>Технические чертежи</h3>
+                            <p>Создание точных технических чертежей деталей, механизмов и оборудования.</p>
+                            <a href="#" class="service-link see-examples-btn" data-category="Технические чертежи">Подробнее <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="service-card">
+                        <div class="service-img">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div class="service-content">
+                            <h3>Инженерные схемы</h3>
+                            <p>Разработка электрических, сантехнических и других инженерных схем для строительства.</p>
+                            <a href="#" class="service-link see-examples-btn" data-category="Инженерные схемы">Подробнее <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Section -->
+        <section class="portfolio" id="portfolio">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Наши работы</h2>
+                </div>
+                
+                <div class="portfolio-filters">
+                    <button class="filter-btn active">Все</button>
+                    <button class="filter-btn">Архитектура</button>
+                    <button class="filter-btn">Техника</button>
+                    <button class="filter-btn">Интерьеры</button>
+                </div>
+                
+                <div class="portfolio-grid">
+                    <div class="portfolio-item">
+                        <div class="portfolio-img">Проект дома</div>
+                        <div class="portfolio-overlay">
+                            <h3>Современный жилой дом</h3>
+                            <p>Архитектурный план двухэтажного дома с мансардой</p>
+                            <a href="#" class="btn btn-outline see-examples-btn" data-category="Архитектурные чертежи">Подробнее</a>
+                        </div>
+                    </div>
+                    
+                    <div class="portfolio-item">
+                        <div class="portfolio-img">Деталь механизма</div>
+                        <div class="portfolio-overlay">
+                            <h3>Технический чертеж</h3>
+                            <p>Детализированный чертеж сложной механической детали</p>
+                            <a href="#" class="btn btn-outline see-examples-btn" data-category="Технические чертежи">Подробнее</a>
+                        </div>
+                    </div>
+                    
+                    <div class="portfolio-item">
+                        <div class="portfolio-img">Интерьер</div>
+                        <div class="portfolio-overlay">
+                            <h3>Дизайн интерьера</h3>
+                            <p>Планировка и оформление жилого помещения</p>
+                            <a href="#" class="btn btn-outline see-examples-btn" data-category="Инженерные схемы">Подробнее</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Process Section -->
+        <section class="process" id="process">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Как мы работаем</h2>
+                </div>
+                
+                <div class="process-steps">
+                    <div class="step">
+                        <div class="step-icon">1</div>
+                        <h3>Обсуждение</h3>
+                        <p>Анализируем ваши требования и задачи</p>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-icon">2</div>
+                        <h3>Планирование</h3>
+                        <p>Разрабатываем план и согласовываем с вами</p>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-icon">3</div>
+                        <h3>Реализация</h3>
+                        <p>Создаем чертеж согласно всем стандартам</p>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-icon">4</div>
+                        <h3>Результат</h3>
+                        <p>Предоставляем готовый проект в нужном формате</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta" id="contact">
+            <div class="container">
+                <h2>Готовы начать проект?</h2>
+                <p>Свяжитесь с нами сегодня для бесплатной консультации и расчета стоимости вашего чертежа</p>
+                <a href="#contact-form" class="btn btn-primary">Обсудить проект</a>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-column">
+                        <h3>О нас</h3>
+                        <p>Профессиональная студия чертежей с многолетним опытом работы над проектами любой сложности.</p>
+                        <div class="footer-social">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h3>Услуги</h3>
+                        <ul class="footer-links">
+                            <li><a href="#">Архитектурные чертежи</a></li>
+                            <li><a href="#">Технические чертежи</a></li>
+                            <li><a href="#">Инженерные схемы</a></li>
+                            <li><a href="#">3D-моделирование</a></li>
+                            <li><a href="#">Дизайн интерьеров</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h3>Контакты</h3>
+                        <ul class="footer-links">
+                            <li><i class="fas fa-map-marker-alt"></i> Москва, ул. Чертежная, 15</li>
+                            <li><i class="fas fa-phone"></i> +7 (495) 123-45-67</li>
+                            <li><i class="fas fa-envelope"></i> info@nurlan-design.ru</li>
+                            <li><i class="fas fa-clock"></i> Пн-Пт: 9:00 - 18:00</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="footer-bottom">
+                    <p>&copy; 2023 Nurlan Design Project. Все права защищены.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Examples Page (initially hidden) -->
+    <div class="examples-page">
+        <div class="container">
+            <a href="#" class="back-btn"><i class="fas fa-arrow-left"></i> Назад на главную</a>
+            
+            <div class="examples-header">
+                <h2>Примеры наших работ</h2>
+                <p>Ознакомьтесь с нашими лучшими проектами в категории: <span id="current-category">Все работы</span></p>
+            </div>
+            
+            <div class="examples-grid">
+                <div class="example-card">
+                    <div class="example-img">Архитектурный проект</div>
+                    <div class="example-content">
+                        <h3>Современный жилой комплекс</h3>
+                        <p>Полный архитектурный проект многоэтажного жилого комплекса с детальной проработкой фасадов и планировок.</p>
+                        <a href="#" class="service-link">Заказать类似 проект <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="example-card">
+                    <div class="example-img">Технический чертеж</div>
+                    <div class="example-content">
+                        <h3>Детали механизма</h3>
+                        <p>Комплекс технических чертежей деталей промышленного оборудования с указанием допусков и материалов.</p>
+                        <a href="#" class="service-link">Заказать类似 проект <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="example-card">
+                    <div class="example-img">Инженерная схема</div>
+                    <div class="example-content">
+                        <h3>Электроснабжение здания</h3>
+                        <p>Принципиальная схема электроснабжения офисного здания с расчетами нагрузок и спецификацией оборудования.</p>
+                        <a href="#" class="service-link">Заказать类似 проект <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="example-card">
+                    <div class="example-img">Дизайн интерьера</div>
+                    <div class="example-content">
+                        <h3>Интерьер ресторана</h3>
+                        <p>Полный комплект чертежей для реализации дизайна интерьера премиум-ресторана.</p>
+                        <a href="#" class="service-link">Заказать类似 проект <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="example-card">
+                    <div class="example-img">3D-моделирование</div>
+                    <div class="example-content">
+                        <h3>3D визуализация продукта</h3>
+                        <p>Фотореалистичная 3D-модель промышленного продукта для каталога и маркетинговых материалов.</p>
+                        <a href="#" class="service-link">Заказать类似 проект <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="example-card">
+                    <div class="example-img">Генеральный план</div>
+                    <div class="example-content">
+                        <h3>Планировка территории</h3>
+                        <p>Генеральный план застройки жилого микрорайона с инфраструктурой и благоустройством.</p>
+                        <a href="#" class="service-link">Заказать类似 проект <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        const menuBtn = document.querySelector('.menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            
+            // Change icon
+            const icon = menuBtn.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+        
+        // Scroll animations
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(255, 255, 255, 0.98)';
+                header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.background = 'rgba(255, 255, 255, 0.95)';
+                header.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.1)';
+            }
+        });
+        
+        // Portfolio filter
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterBtns.forEach(b => b.classList.remove('active'));
+                // Add active class to clicked button
+                btn.classList.add('active');
+                
+                // Here would be the actual filtering logic
+                // For demonstration, we'll just show an alert
+                alert('Фильтр: ' + btn.textContent);
+            });
+        });
+        
+        // Show examples page
+        const seeExamplesBtns = document.querySelectorAll('.see-examples-btn');
+        const seeWorksBtn = document.querySelector('.see-works-btn');
+        const backBtn = document.querySelector('.back-btn');
+        const mainPage = document.querySelector('.main-page');
+        const examplesPage = document.querySelector('.examples-page');
+        const currentCategory = document.getElementById('current-category');
+        const navMain = document.querySelector('.nav-main');
+        
+        function showExamplesPage(category) {
+            mainPage.style.display = 'none';
+            examplesPage.style.display = 'block';
+            if (category) {
+                currentCategory.textContent = category;
+            }
+            window.scrollTo(0, 0);
+        }
+        
+        function showMainPage() {
+            examplesPage.style.display = 'none';
+            mainPage.style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+        
+        seeExamplesBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const category = btn.getAttribute('data-category');
+                showExamplesPage(category);
+            });
+        });
+        
+        seeWorksBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            showExamplesPage('Все работы');
+        });
+        
+        backBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            showMainPage();
+        });
+        
+        navMain.addEventListener('click', (e) => {
+            e.preventDefault();
+            showMainPage();
+        });
+    </script>
+</body>
+</html>
+<style>
+
+</style>
+<script>
+
+</script>
